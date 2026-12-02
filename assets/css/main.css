@@ -30,7 +30,9 @@ body {
 img { max-width: 100%; height: auto; display: block; }
 a { color: var(--teal); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
 a:hover { text-decoration-thickness: 2px; }
-:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; border-radius: 2px; }
+/* Focus ring: dark on light backgrounds, amber on the dark header/hero/footer, so it always has at least 3:1 contrast (WCAG 1.4.11) */
+:focus-visible { outline: 3px solid var(--film); outline-offset: 2px; border-radius: 2px; }
+.site-header :focus-visible, .hero :focus-visible, .page-head :focus-visible, .site-footer :focus-visible { outline-color: var(--amber); }
 h1, h2, h3, h4 { font-family: var(--display); line-height: 1.15; margin: 0 0 0.5em; font-weight: 600; letter-spacing: -0.01em; }
 h1 { font-size: clamp(2.25rem, 5vw, 3.5rem); letter-spacing: -0.025em; }
 h2 { font-size: 1.75rem; }
@@ -60,6 +62,8 @@ ul[class], ol[class] { list-style: none; padding: 0; margin: 0; }
 .site-nav li:hover > ul, .site-nav li:focus-within > ul { display: block; }
 .site-nav li ul a[aria-current="page"] { box-shadow: none; }
 .nav-toggle { display: none; font: inherit; font-weight: 500; color: #fff; background: none; border: 1px solid #58727b; border-radius: var(--radius); padding: 0.4rem 0.9rem; cursor: pointer; }
+/* Escape closes the hover/focus dropdown (WCAG 1.4.13); see site.js */
+@media (min-width: 52.0625rem) { .site-nav li.is-dismissed > ul { display: none; } }
 
 @media (max-width: 52rem) {
   .nav-toggle { display: block; }
@@ -130,7 +134,7 @@ ul[class], ol[class] { list-style: none; padding: 0; margin: 0; }
 .news-item { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 1.5rem; padding: 1.4rem 0; border-bottom: 1px solid var(--rule); }
 .news-item:first-child { padding-top: 0; }
 .news-item__date { font-family: var(--display); font-size: 0.95rem; font-weight: 500; color: var(--muted); margin: 0.2rem 0 0; }
-.news-item h3 { font-size: 1.3rem; margin-bottom: 0.3em; }
+.news-item__title { font-size: 1.3rem; margin-bottom: 0.3em; }
 .news-item__body > p { margin-bottom: 0.5em; }
 .news-item__images { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: 0.75rem; margin-top: 0.9rem; }
 .news-item__images img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); }
@@ -153,12 +157,22 @@ ul[class], ol[class] { list-style: none; padding: 0; margin: 0; }
 .page-body--wide { max-width: var(--wrap); }
 .page-body > section + section, .page-body > .figure-wide + section, .page-body > section + .figure-wide { margin-top: clamp(2.5rem, 5vw, 4rem); }
 .page-body > section > h2 { border-bottom: 2px solid var(--ink); padding-bottom: 0.5rem; margin-bottom: 1.5rem; }
-.prose { max-width: 44rem; }
+.prose { max-width: 44rem; overflow-wrap: break-word; }
 .prose h2 { margin-top: 2rem; }
 .prose h2:first-child { margin-top: 0; }
 .prose ul:not([class]), .prose ol:not([class]) { padding-left: 1.3rem; }
 .prose li { margin-bottom: 0.4em; }
 .figure-wide { width: 100%; border-radius: var(--radius); }
+
+/* Data tables (e.g. XRM specifications). The wrapper scrolls sideways on narrow screens. */
+.table-scroll { overflow-x: auto; }
+.spec-table { width: 100%; border-collapse: collapse; background: var(--paper); font-family: var(--display); font-size: 1rem; line-height: 1.4; }
+.spec-table caption { text-align: left; font-weight: 600; padding-bottom: 0.6rem; }
+.spec-table th, .spec-table td { padding: 0.6rem 0.8rem; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+.spec-table thead th { border-bottom: 2px solid var(--ink); font-weight: 600; }
+.spec-table tbody th { font-weight: 600; white-space: nowrap; }
+.spec-notes { font-family: var(--display); font-size: 0.9rem; color: var(--muted); margin-top: 0.75rem; }
+.spec-notes p { margin: 0 0 0.25rem; }
 
 .media-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
 .media-row img { width: 100%; border-radius: var(--radius); }
@@ -237,7 +251,7 @@ ul[class], ol[class] { list-style: none; padding: 0; margin: 0; }
 .profile__links { margin-top: 1rem !important; font-family: var(--display); font-size: 1rem; }
 .profile__links li { padding: 0.4rem 0; border-bottom: 1px solid var(--rule); overflow-wrap: anywhere; }
 @media (max-width: 44rem) {
-  .profile { grid-template-columns: 1fr; }
+  .profile { grid-template-columns: minmax(0, 1fr); }
   .profile__side .avatar { max-width: 12rem; }
 }
 

@@ -58,7 +58,8 @@ Add a block to `_data/publications.yml`. Keep the list ordered newest first; the
 - title: Jane presents at ASPB 2026!
   date: July 2026
   images:
-    - jane-aspb-2026.jpg     # file in images/
+    - file: jane-aspb-2026.jpg                          # file in images/
+      alt: Jane Doe presenting a poster at ASPB 2026     # what the photo shows
 ```
 
 YAML is fussy about indentation (use spaces, not tabs) and about colons: if a text value contains `: `,
@@ -80,6 +81,23 @@ wrap the whole value in double quotes.
 
 Shared pieces: `_layouts/` (page frames), `_includes/` (header, footer, cards), `assets/css/main.css`
 (all styling — colours and fonts are variables at the top of the file), `assets/js/site.js`.
+
+## Accessibility (required)
+
+MSU requires every university website, lab sites included, to meet
+[WCAG 2.2 AA](https://webaccess.msu.edu/policy/technical-guidelines). When you add content:
+
+- **Images**: every meaningful image needs `alt` text saying what it shows (news photos: the `alt` field).
+  Do not post screenshots of text (tables, flyers, social media posts) without putting the text itself
+  in the alt text or on the page. Spec sheets and tables belong in an HTML table, as on the XRM page.
+- **Videos**: give each one a different `title` and a `text` that describes what it shows. A video with
+  sound or speech also needs captions (add them on Vimeo).
+- **Links**: the link text should say where it goes ("Bio", "View on GitHub"), not "click here".
+- **Headings**: in profile pages and Markdown, start with `##` and do not skip levels (`##` then `###`).
+- **PDFs**: link to an accessible (tagged) PDF, or better, put the content on a page.
+
+Problems can be reported through MSU's
+[Report Inaccessible Digital Content form](https://go.msu.edu/digitalaccessibility) (linked in the footer).
 
 ## Preview the site on your computer (optional)
 

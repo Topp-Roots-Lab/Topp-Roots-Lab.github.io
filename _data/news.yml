@@ -5,7 +5,12 @@
 #   date:   "March 2024" or "2024" (optional but recommended)
 #   text:   a sentence or two of detail (optional)
 #   link:   a paper, DOI or web page to point to (optional)
-#   images: list of file names inside images/ (optional)
+#   images: photos, each with `file` (a file name inside images/) and `alt` (optional).
+#           alt is required for accessibility: one sentence saying what the photo shows
+#           (who, doing what, where). If the photo is a screenshot of text, include that text.
+#             images:
+#               - file: jane-aspb-2026.jpg
+#                 alt: Jane Doe presenting a poster at ASPB 2026
 #   tweet:  address of a Twitter/X post to embed (optional)
 
 - title: Chris, Kong, and Marcus all present at ISRR 2024 conference in Leipzig!
@@ -21,11 +26,14 @@
 - title: Amelia, Gus, Alex, Kong, Sumeet & Cody all present at Tri-Societies 2023 meeting!
   date: "2023"
   images:
-    - Amelia_Moran_Trisocieties_2023_meeting_presenter.jpg
-    - Alex_Liu_Trisocieties_2023_meeting_presenter.jpg
-    - Kong_Wong_Trisocieties_2023_meeting_presenter.jpg
-    - Cody_Bagnall_Trisocieties_2023_meeting_presenter.jpg
-
+    - file: Amelia_Moran_Trisocieties_2023_meeting_presenter.jpg
+      alt: "Amelia Moran speaking at a podium at the Tri-Societies 2023 meeting, next to a slide of soil slaking results by treatment"
+    - file: Alex_Liu_Trisocieties_2023_meeting_presenter.jpg
+      alt: "Alex Liu presenting a talk at the Tri-Societies 2023 meeting"
+    - file: Kong_Wong_Trisocieties_2023_meeting_presenter.jpg
+      alt: "Kong Wong presenting a talk on arbuscular mycorrhizal fungi and carbon allocation in maize at the Tri-Societies 2023 meeting"
+    - file: Cody_Bagnall_Trisocieties_2023_meeting_presenter.jpg
+      alt: "Cody Bagnall presenting a talk at the Tri-Societies 2023 meeting"
 - title: Hosting Yusaku Uga and Takanari Tanabata visiting the lab and Danforth Center!
   date: October 2023
   tweet: https://twitter.com/UgaZaku/status/1709422382941954502
@@ -37,19 +45,20 @@
 - title: Michelle & Kong present at ASPB 2023 meeting!
   date: "2023"
   images:
-    - Michelle_Cho_ASPB_2023_presenter.jpg
-    - Kong_Wong_ASPB_2023_presenter.jpg
-
+    - file: Michelle_Cho_ASPB_2023_presenter.jpg
+      alt: "Michelle Cho presenting at Plant Biology 2023, with the title slide \"ZmIRA1, a new mediator between root system architecture (RSA) and nitrogen metabolism identified by phenomics\""
+    - file: Kong_Wong_ASPB_2023_presenter.jpg
+      alt: "Kong Wong presenting a talk at Plant Biology 2023 (ASPB), beside a slide of plants imaged by X-ray CT"
 - title: Alex presents at 2023 IPREP/IPREFER joint pennycress meeting!
   date: "2023"
   images:
-    - Alex_Liu_IPREP_meeting_presenter.jpg
-
+    - file: Alex_Liu_IPREP_meeting_presenter.jpg
+      alt: "Alex Liu presenting at the 2023 IPREP/IPREFER pennycress meeting, with a slide titled \"Root systems: the hidden half\""
 - title: Antonio presents named 2023 NAPB George Washington Carver Scholar with a poster at the NAPB, National Association of Plant Breeders conference!
   date: "2023"
   images:
-    - Antonio_2023_NAPB.png
-
+    - file: Antonio_2023_NAPB.png
+      alt: "LinkedIn post by Vincent (Antonio) Brazelton Jr.: \"Thank you to the NAPB, National Association of Plant Breeders for naming me as a 2023 NAPB George Washington Carver Scholar!\" The post has photos of Antonio at the NAPB booth, holding his Carver Scholar certificate, and standing by his research poster."
 - title: Keith presents at MNM meeting!
   date: July 2023
   tweet: https://twitter.com/CygnusPlantXray/status/1683882843980562433
@@ -68,8 +77,8 @@
 - title: Cover crop project has been harvested at DDPSC Fischer field site!
   date: "2023"
   images:
-    - Covercrop_harvest_Fischer_2023.png
-
+    - file: Covercrop_harvest_Fischer_2023.png
+      alt: "Aerial view of the cover crop field plots at the Danforth Center Fischer field site, 2023"
 - title: Talk selection at ASPB for Kong and Michelle!
   date: "2023"
 
@@ -83,9 +92,10 @@
 - title: Gus presents at Maize Meeting 2023, Alex & Michelle present lightning talks!
   date: "2023"
   images:
-    - August_Theis_Maize_meeting_presenter.jpg
-    - Alex_Liu_Maize_meeting_lightning_presenter.jpg
-
+    - file: August_Theis_Maize_meeting_presenter.jpg
+      alt: "Gus Thies presenting at Maize Meeting 2023, with the title slide \"Analyzing the impact of breeding, soil variability and management practices on maize root system architecture using X-ray imaging\""
+    - file: Alex_Liu_Maize_meeting_lightning_presenter.jpg
+      alt: "Alex Liu giving a poster lightning talk at Maize Meeting 2023"
 - title: X-ray microscopy on the cover!
   date: May 2023
   tweet: https://twitter.com/CygnusPlantXray/status/1653490222867390467
@@ -110,8 +120,8 @@
   date: August 2022
   link: https://doi.org/10.1007/978-1-0716-2537-8
   images:
-    - cover-august-2022.png
-
+    - file: cover-august-2022.png
+      alt: "Cover of the book High-Throughput Plant Phenotyping: Methods and Protocols (Methods in Molecular Biology, Springer Protocols), edited by Argelia Lorence and Karina Medina-Jimenez"
 - title: Review out on root traits and ecosystem service in Plant Cell Environment
   date: January 2022
   tweet: https://twitter.com/marcusdgriff/status/1486157284271173636

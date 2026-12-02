@@ -11,6 +11,34 @@
     });
   }
 
+  // Dropdown menus open on hover or focus; Escape must be able to close them (WCAG 1.4.13).
+  // The menu comes back when the pointer or keyboard focus leaves the item and returns.
+  Array.prototype.forEach.call(document.querySelectorAll('.site-nav .has-children'), function (item) {
+    item.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape' && e.key !== 'Esc') return;
+      item.classList.add('is-dismissed');
+      if (item.querySelector('ul').contains(document.activeElement)) item.querySelector('a').focus();
+    });
+    item.addEventListener('mouseleave', function () { item.classList.remove('is-dismissed'); });
+    item.addEventListener('focusout', function (e) {
+      if (!item.contains(e.relatedTarget)) item.classList.remove('is-dismissed');
+    });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' && e.key !== 'Esc') return;
+    Array.prototype.forEach.call(document.querySelectorAll('.site-nav .has-children:hover'), function (item) {
+      item.classList.add('is-dismissed');
+    });
+  });
+
+  // Vimeo animations play automatically, except for visitors whose system asks for reduced motion.
+  // (The pages load them without autoplay, so they also stay still if this script does not run.)
+  if (!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+    Array.prototype.forEach.call(document.querySelectorAll('iframe[data-autoplay]'), function (f) {
+      f.src = f.src + '&autoplay=1';
+    });
+  }
+
   // Publication search (Papers page)
   var input = document.getElementById('pub-search');
   if (input) {
