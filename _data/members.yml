@@ -58,6 +58,8 @@
 
 - name: Wyatt Bogenrife
   role: Technician
+  link: /profile/wyatt-bogenrife.html
+  link_label: Bio
 
 - name: Carson Binotto
   role: Technician
