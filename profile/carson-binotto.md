@@ -8,8 +8,8 @@ permalink: /profile/carson-binotto.html
 
 ## Education
 
--B.S. in Zoology, Michigan State University
--High school diploma, Sun Prairie High School
+- B.S. in Zoology, Michigan State University
+- High school diploma, Sun Prairie High School
 
 ## Bio
 
