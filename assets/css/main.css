@@ -196,6 +196,8 @@ ul[class], ol[class] { list-style: none; padding: 0; margin: 0; }
 .pub-tools { margin-bottom: 2.5rem; font-family: var(--display); }
 .pub-tools label { display: block; font-weight: 600; margin-bottom: 0.4rem; }
 .pub-tools input { width: 100%; font: inherit; padding: 0.75rem 1rem; border: 1.5px solid var(--ink); border-radius: var(--radius); background: var(--paper); color: var(--ink); }
+/* Browsers' default placeholder grey is too light in Firefox and Safari; this one has 5.9:1 contrast everywhere */
+.pub-tools input::placeholder { color: var(--muted); opacity: 1; }
 .pub-tools p { font-size: 0.95rem; color: var(--muted); margin: 0.5rem 0 0; }
 .pub-year { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: 1rem; border-top: 2px solid var(--ink); padding-top: 1rem; }
 .page-body > .pub-year + .pub-year { margin-top: 1.5rem; }
