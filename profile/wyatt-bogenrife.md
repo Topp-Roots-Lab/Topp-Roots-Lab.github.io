@@ -6,7 +6,7 @@ role: Technician
 permalink: /profile/wyatt-bogenrife.html
 links:
   - label: Email
-    url: bogenrif@msu.edu
+    url: mailto:bogenrif@msu.edu
   
   - label: LinkedIn
     url: https://www.linkedin.com/in/wyatt-bogenrife-1770b0289/
