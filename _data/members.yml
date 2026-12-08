@@ -40,10 +40,14 @@
 
 - name: Oluwaseye (Gideon) Oyebode
   role: Postdoctoral Researcher
+  
 
 
 - name: Maria Soto
   role: Project Administrator
+  blurb: Plant  Biology. PhD.
+  link: /profile/maria-soto.html
+  link_label: Bio
 
 - name: Janine Mantilla
   role: Rotating Graduate Student
