@@ -46,11 +46,12 @@
 - name: Maria Soto
   role: Project Administrator
   blurb: Plant  Biology. PhD.
+  phorto: maria-soto.png
   link: /profile/maria-soto.html
   link_label: Bio
 
 - name: Janine Mantilla
-  role: Rotating Graduate Student
+  role: PhD Student Research Assistant
 
 - name: Jungbum (Ben) Cho
   role: Master's Student Research Assistant

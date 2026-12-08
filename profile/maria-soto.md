@@ -1,7 +1,6 @@
 ---
 layout: profile
 title: Maria Soto
-role: Lab Manager
 photo: maria-soto.png
 permalink: /profile/maria-soto.html
 
