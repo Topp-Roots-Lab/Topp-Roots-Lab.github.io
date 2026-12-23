@@ -2,6 +2,7 @@
 layout: profile
 title: Wyatt Bogenrife
 pronouns: he/him
+photo : wyatt-bogenrife.png
 role: Technician
 permalink: /profile/wyatt-bogenrife.html
 links:
