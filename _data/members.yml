@@ -40,6 +40,9 @@
 
 - name: Oluwaseye (Gideon) Oyebode
   role: Postdoctoral Researcher
+  blurb: Plant Breeding and Genetics. PhD.
+  link: /profile/oluwaseye-oyebode.html
+  link_label: Bio
   
 
 
@@ -63,6 +66,7 @@
 
 - name: Wyatt Bogenrife
   role: Technician
+  photo: wyatt-bogenrife.png
   link: /profile/wyatt-bogenrife.html
   link_label: Bio
 
