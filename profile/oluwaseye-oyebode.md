@@ -2,6 +2,7 @@
 layout: profile
 title: Oluwaseye (Gideon) Oyebode
 role: Postdoctoral Researcher
+photo: oluwaseye-oyebode.png
 permalink: /profile/oluwaseye-oyebode.html
 links:
   - label: LinkedIn
