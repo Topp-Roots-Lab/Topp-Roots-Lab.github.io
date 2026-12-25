@@ -3,8 +3,9 @@
   Current members come from _data/members.yml (`joined`), former members from _data/alumni.yml (`years`).
   People without a usable year are left out until one is filled in.
 
-  Order: current members first, then former members; within each, earliest start year first; people who
-  started in the same year keep the order of their data file (members.yml is the Team page order).
+  Order: current members first, then former members. Within each group: whoever was in the lab most
+  recently comes first (latest end year), then earliest start year, then the order of the data file
+  (members.yml is the Team page order). Current members all end "present", so for them it is start year.
   Params: pi_name, pi_role (optional). The PI is drawn first, from the earliest year of anyone in the lab
   (the founding year) to the present, so their bar moves back if someone earlier is added to alumni.yml.
 
@@ -14,12 +15,13 @@
 {% endcomment %}
 {%- assign tl_now = site.time | date: "%Y" | plus: 0 -%}
 
-{%- comment -%} 1. A sort key per person with a start year: "group (0 current, 1 former)|start|file index|end" {%- endcomment -%}
+{%- comment -%} 1. A sort key per person with a start year: "group (0 current, 1 former)|9999 − end|start|file index|end"
+     (9999 − end makes the latest end year sort first) {%- endcomment -%}
 {%- capture tl_keys -%}
 {%- for p in site.data.members -%}
 {%- assign tl_i = forloop.index0 | prepend: "00" | slice: -3, 3 -%}
 {%- assign tl_s = p.joined | append: "" | strip | split: " " | last | plus: 0 -%}
-{%- if tl_s > 0 -%}0|{{ tl_s }}|{{ tl_i }}|{{ tl_now }};{%- endif -%}
+{%- if tl_s > 0 -%}0|{{ 9999 | minus: tl_now }}|{{ tl_s }}|{{ tl_i }}|{{ tl_now }};{%- endif -%}
 {%- endfor -%}
 {%- for a in site.data.alumni -%}
 {%- assign tl_i = forloop.index0 | prepend: "00" | slice: -3, 3 -%}
@@ -32,7 +34,7 @@
 {%- assign tl_e = tl_e_raw | split: " " | last | plus: 0 -%}
 {%- endif -%}
 {%- if tl_e < tl_s -%}{%- assign tl_e = tl_s -%}{%- endif -%}
-{%- if tl_s > 0 -%}1|{{ tl_s }}|{{ tl_i }}|{{ tl_e }};{%- endif -%}
+{%- if tl_s > 0 -%}1|{{ 9999 | minus: tl_e }}|{{ tl_s }}|{{ tl_i }}|{{ tl_e }};{%- endif -%}
 {%- endfor -%}
 {%- endcapture -%}
 {%- assign tl_keys = tl_keys | split: ";" | sort -%}
@@ -42,8 +44,8 @@
 {%- assign tl_max = tl_now -%}
 {%- for k in tl_keys -%}
 {%- assign tl_k = k | split: "|" -%}
-{%- assign tl_s = tl_k[1] | plus: 0 -%}
-{%- assign tl_e = tl_k[3] | plus: 0 -%}
+{%- assign tl_s = tl_k[2] | plus: 0 -%}
+{%- assign tl_e = tl_k[4] | plus: 0 -%}
 {%- if tl_s < tl_min -%}{%- assign tl_min = tl_s -%}{%- endif -%}
 {%- if tl_e > tl_max -%}{%- assign tl_max = tl_e -%}{%- endif -%}
 {%- endfor -%}
@@ -63,9 +65,9 @@
 {%- endif -%}
 {%- for k in tl_keys -%}
 {%- assign tl_k = k | split: "|" -%}
-{%- assign tl_s = tl_k[1] | plus: 0 -%}
-{%- assign tl_idx = tl_k[2] | plus: 0 -%}
-{%- assign tl_e = tl_k[3] | plus: 0 -%}
+{%- assign tl_s = tl_k[2] | plus: 0 -%}
+{%- assign tl_idx = tl_k[3] | plus: 0 -%}
+{%- assign tl_e = tl_k[4] | plus: 0 -%}
 {%- if tl_k[0] == "0" -%}
 {%- assign tl_current = tl_current | plus: 1 -%}
 {%- assign tl_p = site.data.members[tl_idx] -%}

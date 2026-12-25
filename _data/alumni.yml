@@ -1,5 +1,5 @@
 # Former lab members, shown on the Team page (lab.html) in the "Lab members over time" timeline,
-# sorted there by start year; people who started in the same year keep the order of this list.
+# sorted there by end year (most recent first), then start year (earliest first), then the order of this list.
 # Fields: name (required), years, next (what they did next), profile (optional link)
 #   years:  drawn as a bar on the timeline. Write it as 2017–2020, 2017-2020 or '2018' (one year).
 #           If it is empty the person is NOT shown on the site; they appear once a year is filled in.
