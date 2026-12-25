@@ -47,8 +47,11 @@ The Team page draws everyone as a bar on a year axis, built from the same two fi
 - Current members (`_data/members.yml`): the bar runs from `joined` to the present.
 - Former members (`_data/alumni.yml`): the bar covers `years`, written as `2017–2020`, `2017-2020` or `'2018'`.
 
-Anyone without a year is listed at the bottom under "Years to be added"; filling in the year moves them
-onto the timeline. The axis starts at the earliest year in either file and ends at the current year.
+Current members come first, then former members. Within each group the earliest start year comes first,
+and people who started in the same year keep the order of their file (`members.yml` is also the order of
+the cards above). Anyone without a year is left off the timeline until one is filled in — for former
+members that means they do not appear on the site at all. The axis starts at the earliest year in either
+file and ends at the current year.
 
 ### Add a publication
 

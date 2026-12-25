@@ -1,22 +1,25 @@
 {% comment %}
-  "Lab members over time" on the Team page: one row per person, drawn as a bar on a shared year axis and
-  sorted by the year they joined. Current members come from _data/members.yml (`joined`), former members
-  from _data/alumni.yml (`years`). People with no usable year are listed last, under "Years to be added".
+  "Lab members over time" on the Team page: one row per person, drawn as a bar on a shared year axis.
+  Current members come from _data/members.yml (`joined`), former members from _data/alumni.yml (`years`).
+  People without a usable year are left out until one is filled in.
 
-  Year formats understood: 2019 · "August 2023" · 2017–2020 · 2017-2020 · 2021–present
+  Order: current members first, then former members; within each, earliest start year first; people who
+  started in the same year keep the order of their data file (members.yml is the Team page order).
   Params: pi_name, pi_role (optional). The PI is drawn first, from the earliest year of anyone in the lab
   (the founding year) to the present, so their bar moves back if someone earlier is added to alumni.yml.
+
+  Year formats understood: 2019 · "August 2023" · 2017–2020 · 2017-2020 · 2021–present
   The filter buttons (Everyone / Current / Former) are switched on by assets/js/site.js; without
   JavaScript every row is shown. Variables are prefixed tl_ because Jekyll includes share the page scope.
 {% endcomment %}
 {%- assign tl_now = site.time | date: "%Y" | plus: 0 -%}
 
-{%- comment -%} 1. A sort key per person: "start|end|c or f|index", or 9999 when the start year is unknown {%- endcomment -%}
+{%- comment -%} 1. A sort key per person with a start year: "group (0 current, 1 former)|start|file index|end" {%- endcomment -%}
 {%- capture tl_keys -%}
 {%- for p in site.data.members -%}
 {%- assign tl_i = forloop.index0 | prepend: "00" | slice: -3, 3 -%}
 {%- assign tl_s = p.joined | append: "" | strip | split: " " | last | plus: 0 -%}
-{%- if tl_s > 0 -%}{{ tl_s }}|{{ tl_now }}|c|{{ tl_i }};{%- else -%}9999|0000|c|{{ tl_i }};{%- endif -%}
+{%- if tl_s > 0 -%}0|{{ tl_s }}|{{ tl_i }}|{{ tl_now }};{%- endif -%}
 {%- endfor -%}
 {%- for a in site.data.alumni -%}
 {%- assign tl_i = forloop.index0 | prepend: "00" | slice: -3, 3 -%}
@@ -29,97 +32,76 @@
 {%- assign tl_e = tl_e_raw | split: " " | last | plus: 0 -%}
 {%- endif -%}
 {%- if tl_e < tl_s -%}{%- assign tl_e = tl_s -%}{%- endif -%}
-{%- if tl_s > 0 -%}{{ tl_s }}|{{ tl_e }}|f|{{ tl_i }};{%- else -%}9999|0000|f|{{ tl_i }};{%- endif -%}
+{%- if tl_s > 0 -%}1|{{ tl_s }}|{{ tl_i }}|{{ tl_e }};{%- endif -%}
 {%- endfor -%}
 {%- endcapture -%}
 {%- assign tl_keys = tl_keys | split: ";" | sort -%}
 
 {%- comment -%} 2. The axis runs from the earliest start year to this year (or the latest end year) {%- endcomment -%}
-{%- assign tl_min = tl_keys.first | split: "|" | first | plus: 0 -%}
-{%- if tl_min == 9999 -%}{%- assign tl_min = tl_now -%}{%- endif -%}
+{%- assign tl_min = tl_now -%}
 {%- assign tl_max = tl_now -%}
 {%- for k in tl_keys -%}
 {%- assign tl_k = k | split: "|" -%}
-{%- assign tl_e = tl_k[1] | plus: 0 -%}
+{%- assign tl_s = tl_k[1] | plus: 0 -%}
+{%- assign tl_e = tl_k[3] | plus: 0 -%}
+{%- if tl_s < tl_min -%}{%- assign tl_min = tl_s -%}{%- endif -%}
 {%- if tl_e > tl_max -%}{%- assign tl_max = tl_e -%}{%- endif -%}
 {%- endfor -%}
 {%- assign tl_years = tl_max | minus: tl_min | plus: 1 -%}
 
-{%- comment -%} 3. One row per person, collected into the dated list or the "to be added" list {%- endcomment -%}
-{%- assign tl_dated = "" -%}
-{%- assign tl_tbd = "" -%}
+{%- comment -%} 3. The PI first, then one row per person in key order {%- endcomment -%}
+{%- assign tl_current = 0 -%}
+{%- assign tl_former = 0 -%}
+{%- capture tl_rows -%}
+{%- if include.pi_name -%}
+{%- assign tl_current = tl_current | plus: 1 -%}
+<li class="tl-row tl-row--current" data-group="current">
+  <p class="tl-who"><span class="tl-name">{{ include.pi_name }}</span><span class="visually-hidden">, </span> <span class="tl-years">{{ tl_min }}–present</span></p>
+  <div class="tl-track" aria-hidden="true"><span class="tl-bar" style="--start: 0; --span: {{ tl_now | minus: tl_min | plus: 1 }}"></span></div>
+  {% if include.pi_role %}<p class="tl-note">{{ include.pi_role }}</p>{% endif %}
+</li>
+{%- endif -%}
 {%- for k in tl_keys -%}
 {%- assign tl_k = k | split: "|" -%}
-{%- assign tl_s = tl_k[0] | plus: 0 -%}
-{%- assign tl_e = tl_k[1] | plus: 0 -%}
-{%- assign tl_idx = tl_k[3] | plus: 0 -%}
-{%- if tl_k[2] == "c" -%}
+{%- assign tl_s = tl_k[1] | plus: 0 -%}
+{%- assign tl_idx = tl_k[2] | plus: 0 -%}
+{%- assign tl_e = tl_k[3] | plus: 0 -%}
+{%- if tl_k[0] == "0" -%}
+{%- assign tl_current = tl_current | plus: 1 -%}
 {%- assign tl_p = site.data.members[tl_idx] -%}
 {%- assign tl_group = "current" -%}
 {%- assign tl_link = tl_p.link -%}
 {%- assign tl_note = tl_p.role -%}
 {%- capture tl_label -%}{{ tl_s }}–present{%- endcapture -%}
 {%- else -%}
+{%- assign tl_former = tl_former | plus: 1 -%}
 {%- assign tl_p = site.data.alumni[tl_idx] -%}
 {%- assign tl_group = "former" -%}
 {%- assign tl_link = tl_p.profile -%}
 {%- assign tl_note = tl_p.next -%}
 {%- assign tl_label = tl_p.years -%}
-{%- endif -%}
-{%- if tl_s == 9999 -%}{%- assign tl_label = "Years to be added" -%}{%- endif -%}
-{%- capture tl_row -%}
+{%- endif %}
 <li class="tl-row tl-row--{{ tl_group }}" data-group="{{ tl_group }}">
   <p class="tl-who"><span class="tl-name">{% if tl_link %}<a href="{% if tl_link contains '://' %}{{ tl_link }}{% else %}{{ tl_link | relative_url }}{% endif %}">{{ tl_p.name }}</a>{% else %}{{ tl_p.name }}{% endif %}</span><span class="visually-hidden">, </span> <span class="tl-years">{{ tl_label }}</span></p>
-  <div class="tl-track" aria-hidden="true">{% if tl_s != 9999 %}<span class="tl-bar" style="--start: {{ tl_s | minus: tl_min }}; --span: {{ tl_e | minus: tl_s | plus: 1 }}"></span>{% endif %}</div>
+  <div class="tl-track" aria-hidden="true"><span class="tl-bar" style="--start: {{ tl_s | minus: tl_min }}; --span: {{ tl_e | minus: tl_s | plus: 1 }}"></span></div>
   {% if tl_note %}<p class="tl-note">{% if tl_group == "former" %}<span class="visually-hidden">Now: </span>{% endif %}{{ tl_note }}</p>{% endif %}
 </li>
-{%- endcapture -%}
-{%- if tl_s == 9999 -%}
-{%- assign tl_tbd = tl_tbd | append: tl_row -%}
-{%- else -%}
-{%- assign tl_dated = tl_dated | append: tl_row -%}
-{%- endif -%}
 {%- endfor -%}
-
-{%- comment -%} 4. The PI goes first, from the earliest year on the axis to the present {%- endcomment -%}
-{%- assign tl_current = site.data.members.size -%}
-{%- if include.pi_name -%}
-{%- assign tl_current = tl_current | plus: 1 -%}
-{%- capture tl_row -%}
-<li class="tl-row tl-row--current tl-row--pi" data-group="current">
-  <p class="tl-who"><span class="tl-name">{{ include.pi_name }}</span><span class="visually-hidden">, </span> <span class="tl-years">{{ tl_min }}–present</span></p>
-  <div class="tl-track" aria-hidden="true"><span class="tl-bar" style="--start: 0; --span: {{ tl_now | minus: tl_min | plus: 1 }}"></span></div>
-  {% if include.pi_role %}<p class="tl-note">{{ include.pi_role }}</p>{% endif %}
-</li>
 {%- endcapture -%}
-{%- assign tl_dated = tl_row | append: tl_dated -%}
-{%- endif -%}
 
 <div class="tl" style="--years: {{ tl_years }}" data-timeline>
   <div class="tl-filter" role="group" aria-label="Show" hidden>
-    <button type="button" aria-pressed="true" data-filter="all">Everyone ({{ tl_current | plus: site.data.alumni.size }})</button>
+    <button type="button" aria-pressed="true" data-filter="all">Everyone ({{ tl_current | plus: tl_former }})</button>
     <button type="button" aria-pressed="false" data-filter="current"><span class="tl-swatch tl-swatch--current" aria-hidden="true"></span>Current members ({{ tl_current }})</button>
-    <button type="button" aria-pressed="false" data-filter="former"><span class="tl-swatch tl-swatch--former" aria-hidden="true"></span>Former members ({{ site.data.alumni.size }})</button>
+    <button type="button" aria-pressed="false" data-filter="former"><span class="tl-swatch tl-swatch--former" aria-hidden="true"></span>Former members ({{ tl_former }})</button>
   </div>
   <p class="visually-hidden" aria-live="polite" data-timeline-status></p>
-  {% if tl_dated != "" %}
-  <div data-timeline-part>
-    <div class="tl-axis" aria-hidden="true">
-      <span class="tl-axis__label">Name and years</span>
-      <div class="tl-axis__years">{% for y in (tl_min..tl_max) %}<span style="--start: {{ forloop.index0 }}">{{ y }}</span>{% endfor %}</div>
-      <span class="tl-axis__label">Role, or where they are now</span>
-    </div>
-    <ul class="tl-list">
-{{ tl_dated }}
-    </ul>
+  <div class="tl-axis" aria-hidden="true">
+    <span class="tl-axis__label">Name and years</span>
+    <div class="tl-axis__years">{% for y in (tl_min..tl_max) %}<span style="--start: {{ forloop.index0 }}">{{ y }}</span>{% endfor %}</div>
+    <span class="tl-axis__label">Role, or where they are now</span>
   </div>
-  {% endif %}
-  {% if tl_tbd != "" %}
-  <div data-timeline-part>
-    <h3 class="tl-subhead">Years to be added</h3>
-    <ul class="tl-list tl-list--tbd">
-{{ tl_tbd }}
-    </ul>
-  </div>
-  {% endif %}
+  <ul class="tl-list">
+{{ tl_rows }}
+  </ul>
 </div>

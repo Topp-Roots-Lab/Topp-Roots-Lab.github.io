@@ -298,12 +298,6 @@ ul[class], ol[class] { list-style: none; padding: 0; margin: 0; }
 .tl-track { position: relative; align-self: stretch; min-height: 1.75rem; background-image: linear-gradient(to right, var(--rule) 1px, transparent 1px); background-size: calc(100% / var(--years)) 100%; box-shadow: inset -1px 0 var(--rule); }
 .tl-bar { position: absolute; top: 50%; height: 0.75rem; margin-top: -0.375rem; left: calc(var(--start) / var(--years) * 100%); width: calc(var(--span) / var(--years) * 100%); border-radius: 3px; }
 .tl-note { font-size: 0.92rem; line-height: 1.35; color: var(--muted); }
-.tl-subhead { margin: 2.5rem 0 0; padding-bottom: 0.5rem; border-bottom: 2px solid var(--ink); }
-/* People without years: a compact grid (the heading already says "Years to be added"); the left edge shows current / former */
-.tl-list--tbd { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 0 1.5rem; }
-.tl-list--tbd .tl-row { display: block; border-left: 3px solid var(--teal); padding: 0.45rem 0 0.45rem 0.7rem; }
-.tl-list--tbd .tl-row--current { border-left-color: var(--amber); }
-.tl-list--tbd .tl-years, .tl-list--tbd .tl-track { display: none; }
 @media (max-width: 44rem) {
   .tl-axis, .tl-row { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
   .tl-axis__label { display: none; }

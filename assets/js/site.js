@@ -97,7 +97,6 @@
   Array.prototype.forEach.call(document.querySelectorAll('[data-timeline]'), function (tl) {
     var buttons = tl.querySelectorAll('[data-filter]');
     var rows = tl.querySelectorAll('.tl-row');
-    var parts = tl.querySelectorAll('[data-timeline-part]');
     var status = tl.querySelector('[data-timeline-status]');
     var names = { all: 'people', current: 'current members', former: 'former members' };
     tl.querySelector('.tl-filter').hidden = false;
@@ -112,10 +111,6 @@
           var match = filter === 'all' || row.getAttribute('data-group') === filter;
           row.hidden = !match;
           if (match) shown++;
-        });
-        // Hide the "Years to be added" heading (or the dated list) when none of its rows are left
-        Array.prototype.forEach.call(parts, function (part) {
-          part.hidden = !part.querySelector('.tl-row:not([hidden])');
         });
         if (status) status.textContent = 'Showing ' + shown + ' ' + names[filter] + '.';
       });

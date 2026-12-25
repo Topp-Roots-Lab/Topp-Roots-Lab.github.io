@@ -6,8 +6,8 @@
 #   name:   full name (required)
 #   pronouns: e.g. "she/her" — only if the person gave them (optional)
 #   role:   job title (required)
-#   joined: year or "August 2023" (optional; also starts their bar on the "Lab members over time"
-#           timeline — without it they are listed there under "Years to be added")
+#   joined: year or "August 2023" (starts their bar on the "Lab members over time" timeline;
+#           without it they are left off the timeline, though their card above still shows)
 #   blurb:  one or two sentences on what they do (optional)
 #   photo:  file name inside images/headshots/ (optional — initials are shown without it)
 #   email:  shown publicly, written as "name at msu.edu" — only add it if the person wants it listed (optional)
