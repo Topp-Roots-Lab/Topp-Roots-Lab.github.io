@@ -6,6 +6,16 @@
 <meta property="og:description" content="{{ page.description | default: site.description | strip | escape }}">
 <meta property="og:image" content="{{ '/images/topp-lab-photo_2025.jpg' | absolute_url }}">
 <meta property="og:type" content="website">
+<script>
+  /* Colour theme, set before the page is drawn so it does not flash: the visitor's saved choice from the
+     dark mode switch (assets/js/site.js), otherwise their system setting. */
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('theme'); } catch (e) {}
+    if (t !== 'dark' && t !== 'light') t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
 <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

@@ -13,7 +13,7 @@ links:
     url: https://www.linkedin.com/in/wyatt-bogenrife-1770b0289/
   
 ---
----
+
 
 ## Education
 

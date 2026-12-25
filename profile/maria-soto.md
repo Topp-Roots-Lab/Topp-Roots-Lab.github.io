@@ -3,7 +3,7 @@ layout: profile
 title: Maria Soto
 photo: maria-soto.png
 permalink: /profile/maria-soto.html
-
+role: Project Administrator
 ---
 
 ## Education

@@ -36,14 +36,7 @@ wide: true
 </section>
 
 <section>
-  <h2>Former lab members</h2>
-  <ul class="alumni-list">
-    {% for a in site.data.alumni %}
-    <li>
-      <span class="alumni-list__name">{% if a.profile %}<a href="{% if a.profile contains '://' %}{{ a.profile }}{% else %}{{ a.profile | relative_url }}{% endif %}">{{ a.name }}</a>{% else %}{{ a.name }}{% endif %}</span>
-      <span class="alumni-list__years">{{ a.years }}</span>
-      <span class="alumni-list__next">{{ a.next }}</span>
-    </li>
-    {% endfor %}
-  </ul>
+  <h2>Lab members over time</h2>
+  <p>Everyone who has worked in the lab, current and former, by the years they were here. For former members, the last column says where they went next.</p>
+  {% include lab-timeline.html pi_name="Chris Topp" pi_role="Principal Investigator" %}
 </section>

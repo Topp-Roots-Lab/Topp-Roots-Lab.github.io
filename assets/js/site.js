@@ -11,6 +11,33 @@
     });
   }
 
+  // Dark mode switch in the header. head.html has already set data-theme on <html> (saved choice, else the
+  // system setting); the switch flips it and remembers the choice in this browser.
+  var root = document.documentElement;
+  var themeButton = document.querySelector('.theme-toggle');
+  function setTheme(theme) {
+    root.setAttribute('data-theme', theme);
+    if (themeButton) themeButton.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
+  }
+  if (themeButton) {
+    themeButton.hidden = false;
+    setTheme(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+    themeButton.addEventListener('click', function () {
+      var theme = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      setTheme(theme);
+      try { localStorage.setItem('theme', theme); } catch (e) {}
+    });
+  }
+  // Until the visitor uses the switch, follow their system setting if it changes while the page is open
+  var systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
+  if (systemDark && systemDark.addEventListener) {
+    systemDark.addEventListener('change', function (e) {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (err) {}
+      if (!saved) setTheme(e.matches ? 'dark' : 'light');
+    });
+  }
+
   // Dropdown menus open on hover or focus; Escape must be able to close them (WCAG 1.4.13).
   // The menu comes back when the pointer or keyboard focus leaves the item and returns.
   Array.prototype.forEach.call(document.querySelectorAll('.site-nav .has-children'), function (item) {
@@ -64,6 +91,36 @@
       }
     });
   }
+
+  // Lab members over time (Team page): Everyone / Current / Former filter.
+  // Without this script the buttons stay hidden and every row is shown.
+  Array.prototype.forEach.call(document.querySelectorAll('[data-timeline]'), function (tl) {
+    var buttons = tl.querySelectorAll('[data-filter]');
+    var rows = tl.querySelectorAll('.tl-row');
+    var parts = tl.querySelectorAll('[data-timeline-part]');
+    var status = tl.querySelector('[data-timeline-status]');
+    var names = { all: 'people', current: 'current members', former: 'former members' };
+    tl.querySelector('.tl-filter').hidden = false;
+    Array.prototype.forEach.call(buttons, function (button) {
+      button.addEventListener('click', function () {
+        var filter = button.getAttribute('data-filter');
+        var shown = 0;
+        Array.prototype.forEach.call(buttons, function (b) {
+          b.setAttribute('aria-pressed', b === button ? 'true' : 'false');
+        });
+        Array.prototype.forEach.call(rows, function (row) {
+          var match = filter === 'all' || row.getAttribute('data-group') === filter;
+          row.hidden = !match;
+          if (match) shown++;
+        });
+        // Hide the "Years to be added" heading (or the dated list) when none of its rows are left
+        Array.prototype.forEach.call(parts, function (part) {
+          part.hidden = !part.querySelector('.tl-row:not([hidden])');
+        });
+        if (status) status.textContent = 'Showing ' + shown + ' ' + names[filter] + '.';
+      });
+    });
+  });
 
   // Load the Twitter embed script only on pages that have embedded posts
   if (document.querySelector('.twitter-tweet')) {

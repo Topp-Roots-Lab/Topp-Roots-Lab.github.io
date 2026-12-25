@@ -38,6 +38,18 @@ Most content lives in plain-text lists in the `_data/` folder. Each file starts 
 3. For a full profile page, copy `profile/_template.md` to `profile/jane-doe.md`, fill it in, and add
    `link: /profile/jane-doe.html` and `link_label: Bio` to the block above.
 
+### The "Lab members over time" timeline
+
+The Team page draws everyone as a bar on a year axis, built from the same two files:
+
+- The PI (name and title passed from `lab.html`) comes first. Their bar starts at the earliest year of anyone
+  in either file, so it moves back automatically if an earlier former member is added.
+- Current members (`_data/members.yml`): the bar runs from `joined` to the present.
+- Former members (`_data/alumni.yml`): the bar covers `years`, written as `2017–2020`, `2017-2020` or `'2018'`.
+
+Anyone without a year is listed at the bottom under "Years to be added"; filling in the year moves them
+onto the timeline. The axis starts at the earliest year in either file and ends at the current year.
+
 ### Add a publication
 
 Add a block to `_data/publications.yml`. Keep the list ordered newest first; the Papers page groups entries by `year`.
@@ -75,12 +87,17 @@ wrap the whole value in double quotes.
 | X-ray CT / XRM  | `XRT.html`, `XRM.html` | text is in the page, videos in `_data/videos.yml` |
 | Papers          | `publications.html` | list comes from `_data/publications.yml`       |
 | Tools, Data     | `tools.html`, `data.html` |                                          |
-| Team            | `lab.html`          | lists come from `_data/`                       |
+| Team            | `lab.html`          | lists and timeline (`_includes/lab-timeline.html`) come from `_data/` |
 | Join            | `join.html`         |                                                |
 | Profiles        | `profile/*.md`      | written in Markdown                            |
 
 Shared pieces: `_layouts/` (page frames), `_includes/` (header, footer, cards), `assets/css/main.css`
 (all styling — colours and fonts are variables at the top of the file), `assets/js/site.js`.
+
+Dark mode: the switch in the header remembers each visitor's choice; until they use it, the site follows
+their system setting. The dark colours are a second set of the same variables, under
+`:root[data-theme="dark"]` at the top of `main.css`. When you add a colour, use a variable rather than a
+fixed value, so it changes with the theme.
 
 ## Accessibility (required)
 
